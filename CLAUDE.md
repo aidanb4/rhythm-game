@@ -33,6 +33,13 @@ Keep these pieces small, explain them, and make sure I understand them before mo
 
 If I ask you to write a core system for me, remind me of this section and help me break it into steps instead.
 
+## Authorship record (this repo is linked on my resume)
+I want an honest, accurate record of what I wrote and what you wrote, so my README can describe my AI use truthfully.
+- When you write any code for me (plumbing, or a core-system fix under the stuck rule), say so clearly and tell me to keep it in its own commit, with a commit message that says AI-assisted (for example: "Add JSON chart loader (AI-assisted)").
+- My own code goes in my own commits.
+- At every "wrap up", include a line in my DEVLOG.md entry listing anything you wrote or substantially changed that day. If you wrote nothing, say so.
+- When we write the README at the end, help me build its "How I used AI" section from the DEVLOG record. It should reflect what actually happened, not just the plan.
+
 ## Which tool to use — remind me if I'm using the wrong one
 **Claude Code (in my Unity project folder) — for building:**
 - Writing and editing scripts, debugging Unity console errors, understanding how my scripts connect.
@@ -54,7 +61,7 @@ A 4-lane rhythm game (notes scroll down lanes toward a hit line; player presses 
 
 **In scope:**
 - 4-lane note gameplay, tightly synced to music
-- Hit grading (Perfect / Great / Good / Miss), combos, score
+- Accuracy-based scoring: a hit right on the beat earns full points, and points drop off smoothly the farther the hit is from perfect, down to zero at the edge of the hit window (outside the window is a Miss). A small "perfect" band counts as exact, since nobody can hit to the millisecond. Grade labels (Perfect / Great / Good / Miss) still show as feedback, plus combos, total score, and an accuracy percentage on the results screen. I design the scoring curve and window sizes myself.
 - "Record mode": play a song and tap keys to create a chart, saved to a file
 - 2 songs, 3rd as a stretch goal (royalty-free / properly licensed for use in games — credit artists in README)
 - Song select screen, results screen
@@ -80,8 +87,12 @@ A 4-lane rhythm game (notes scroll down lanes toward a hit line; player presses 
 ## Schedule and checkpoints (break: Dec 24, 2026 – Jan 25, 2027)
 - **Dec 24:** install Unity LTS, set up GitHub, pick theme, pick 2–3 songs. Guided tour of the Unity editor.
 - **Dec 25:** OFF (Christmas).
-- **Dec 26–29:** learn by doing: notes scrolling in sync with one song, hits detected. ✅ Dec 29: sync works for a full song.
-- **Dec 30 – Jan 3 (Jan 1 off):** hit grading, combos, score, record mode. ✅ Jan 3: one song fully playable.
+- **Dec 26–29:** learn by doing: notes scrolling in sync with one song, hits detected.
+  - Dec 26: conductor script (song position from the audio clock) + scoring design session, written up in SCORING.md (no code yet).
+  - Dec 27: spawn notes from a hard-coded list and scroll them to the hit line on the beat.
+  - Dec 28: hit detection: measure how many milliseconds early or late each press is (this number feeds the scoring).
+  - Dec 29: full-song test, fix drift. ✅ Dec 29: sync works for a full song.
+- **Dec 30 – Jan 3 (Jan 1 off):** accuracy-based scoring from my SCORING.md design (curve, perfect band, grade labels, accuracy %), combos, total score, record mode. ✅ Jan 3: one song fully playable.
 - **Jan 4–5:** catch-up buffer, then push everything, write a "where I left off" note, optional unlisted itch.io build.
 - **Jan 6–15:** OFF (Japan trip + rest day).
 - **Jan 16–19:** song select, results screen, chart song 2 (song 3 only if ahead). ✅ **Feature freeze Jan 19.**
