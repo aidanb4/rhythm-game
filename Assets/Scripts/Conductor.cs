@@ -9,7 +9,7 @@ public class Conductor : MonoBehaviour
     public float offset = 0.024f;       // offset for Vox. Rev. is 0.024s
     private double songStartTime;       // private since only the script sets it
     private int lastLoggedBeat = -1;    // remembers the last beat that was logged (-1 bc song begins bit b4 beat 0)
-
+    public double SongTime {get; private set;}
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,10 +21,10 @@ public class Conductor : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        double songTime = AudioSettings.dspTime - songStartTime;    // calculates seconds passed relative to the song start
-        double secondsPerBeat = 60.0 / bpm;                         // calcs how long each beat lasts
-        double beat = (songTime - offset) / secondsPerBeat;         // calcs current pos in song in beats (accounting for 24ms offset)
-        
+        SongTime = AudioSettings.dspTime - songStartTime;           // calculates seconds passed relative to the song start
+        double secondsPerBeat = 60.0 / bpm;                                // calcs how long each beat lasts
+        double beat = (SongTime - offset) / secondsPerBeat;         // calcs current pos in song in beats (accounting for 24ms offset)
+
         int currentBeat = Mathf.FloorToInt((float)beat);            // converts beat position into a whole number beat
 
         if (currentBeat != lastLoggedBeat)                          // checks whether the current beat is diff from the last logged beat
