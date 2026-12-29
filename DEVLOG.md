@@ -17,3 +17,8 @@ didnt get much done today, will catch up on 12/28 and 12/29 if needed
 
 Hard: Deciding the scoring rules and lining up the click track in Audacity.
 Claude wrote: no code (it recapped my scoring decisions and reviewed SCORING.md).
+
+## 2026-12-28
+Did: Built NoteSpawner and NoteData; notes in four lanes scroll from song time and hit on the beat, including past 30 s.
+Hard: Sharing values between scripts (local variables vs. class members) and turning a beat into a screen position.
+Claude wrote: the notePrefab field declaration and a commit description; NoteSpawner logic was mine, with hints.
