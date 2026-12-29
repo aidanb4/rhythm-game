@@ -7,10 +7,9 @@ public class NoteSpawner : MonoBehaviour
     // my fields
     public GameObject notePrefab;
     public Conductor conductor;
-    private GameObject note;
-    private double noteTimeDue;
     public float scrollSpeed = 3f;
     public float hitLineY = -4f;
+    public float destroyY = -5.5f;
     private List<NoteData> notes = new List<NoteData>();         // storing NoteData class in the list
 
     void Start()
@@ -40,7 +39,7 @@ public class NoteSpawner : MonoBehaviour
             noteData.hitTime = conductor.offset + (noteData.hitBeat * secondsPerBeat);
 
             // calc the x position based on lane
-            float x = (noteData.lane * 2f) - 5f;
+            float x = GetLaneX(noteData.lane);
 
             // instantiate line
             noteData.noteObject = Instantiate(notePrefab, new Vector3(x, 6, 0), Quaternion.identity);
@@ -50,18 +49,35 @@ public class NoteSpawner : MonoBehaviour
 
     void Update()
     {
-        foreach (NoteData noteData in notes)
+        // start from last position and walk back to 0
+        for (int i = notes.Count - 1; i >= 0; i--)
         {
+            // get the note at the current index
+            NoteData noteData = notes[i];
             // calc how much time left until note should be hit
             double timeRemaining = noteData.hitTime - conductor.SongTime;
             // calc the x position based on lane
-            float x = (noteData.lane * 2f) - 5f;
+            float x = GetLaneX(noteData.lane);
             // calc the y position based on time remaining and scroll speed
             float y = hitLineY + ((float)timeRemaining * scrollSpeed);
             // update note's pos in game
             noteData.noteObject.transform.position = new Vector3(x, y, 0f);
+
+            // if to destroy the note if it reaches or passes Y = destroyY
+            if (y <= destroyY)
+            {
+                // removes noteObject from the scene
+                Destroy(noteData.noteObject);
+                // remove by position
+                notes.RemoveAt(i);
+            }
         }
     
+    }
+
+    float GetLaneX(int lane)
+    {
+        return (lane * 2f) - 5f;
     }
 
 }
