@@ -22,3 +22,8 @@ Claude wrote: no code (it recapped my scoring decisions and reviewed SCORING.md)
 Did: Built NoteSpawner and NoteData; notes in four lanes scroll from song time and hit on the beat, including past 30 s.
 Hard: Sharing values between scripts (local variables vs. class members) and turning a beat into a screen position.
 Claude wrote: the notePrefab field declaration and a commit description; NoteSpawner logic was mine, with hints.
+
+## 2026-12-29 to 12/30
+Did: Added hit detection (A S ; ') with early/late timing in ms, ghost tapping and miss detection.
+Hard: Finding the right note for a press, and seeing that return inside Update() would skip the other notes and key checks.
+Claude wrote: the first lane key check (aKey) as an example, and the rounding expression in the hit log; the rest was mine, with hints.

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class NoteSpawner : MonoBehaviour
 {
@@ -60,19 +61,56 @@ public class NoteSpawner : MonoBehaviour
             float x = GetLaneX(noteData.lane);
             // calc the y position based on time remaining and scroll speed
             float y = hitLineY + ((float)timeRemaining * scrollSpeed);
+            // calc timing error in millisecs
+            double errorMs = (conductor.SongTime - noteData.hitTime) * 1000.0;
             // update note's pos in game
             noteData.noteObject.transform.position = new Vector3(x, y, 0f);
 
-            // if to destroy the note if it reaches or passes Y = destroyY
-            if (y <= destroyY)
+            if (errorMs > 165.0)
             {
-                // removes noteObject from the scene
+                // print the missed note's lane #
+                Debug.Log("Miss! Lane: " + noteData.lane);
+
+                // destroy the note's GameObject
                 Destroy(noteData.noteObject);
-                // remove by position
+
+                // remove the note's data from the list
                 notes.RemoveAt(i);
+
+                // skip rest of this iteration
+                continue;
             }
         }
-    
+
+        // key check for a key
+        if (Keyboard.current.aKey.wasPressedThisFrame)
+        {
+            // means "judge a press in lane 1"
+            HandlePress(1);
+        }
+
+        // key check for s key
+        if (Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            // means "judge a press in lane 2"
+            HandlePress(2);
+        }
+
+        // key check for ; key
+        if (Keyboard.current.semicolonKey.wasPressedThisFrame)
+        {
+            // means "judge a press in lane 3"
+            HandlePress(3);
+        }
+
+        // key check for ' key
+        if (Keyboard.current.quoteKey.wasPressedThisFrame)
+        {
+            // means "judge a press in lane 4"
+            HandlePress(4);
+        }
+
+
     }
 
     float GetLaneX(int lane)
@@ -80,4 +118,41 @@ public class NoteSpawner : MonoBehaviour
         return (lane * 2f) - 5f;
     }
 
+    void HandlePress(int lane)
+    {
+        // loop forward thru notes
+        for (int i = 0; i < notes.Count; i++)
+        {
+            // get the current note
+            NoteData noteData = notes[i];
+
+            // skip notes that r not in the pressed lane
+            if (noteData.lane != lane)
+            {
+                continue;
+            }
+
+            // calc timing error in millisecs
+            double errorMs = (conductor.SongTime - noteData.hitTime) * 1000.0;
+
+            // check if the note is within the 165ms hit window
+            if (System.Math.Abs(errorMs) <= 165.0)
+            {
+                // determine whether the press was late or early
+                string hitTiming = errorMs > 0 ? "late" : "early";
+
+                // log the timing error
+                Debug.Log("Lane " + noteData.lane + ": " + System.Math.Round(System.Math.Abs(errorMs)) + " ms " + hitTiming);
+
+                // destroy the note's GameObject
+                Destroy(noteData.noteObject);
+
+                // remove the note's data from the list
+                notes.RemoveAt(i);
+
+                // stop searching after finding a valid note
+                return;
+            }
+        }
+    }
 }
