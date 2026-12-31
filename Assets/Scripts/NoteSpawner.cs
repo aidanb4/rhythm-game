@@ -15,22 +15,30 @@ public class NoteSpawner : MonoBehaviour
 
     void Start()
     {
-        // lane 1 , beat 8
-        notes.Add(new NoteData {lane = 1, hitBeat = 8});
-        // lane 2 , beat 9
-        notes.Add(new NoteData {lane = 2, hitBeat = 9});
-        // lane 3 , beat 10
-        notes.Add(new NoteData {lane = 3, hitBeat = 10});
-        // lane 4 , beat 11
-        notes.Add(new NoteData {lane = 4, hitBeat = 11});
-        // lane 1 , beat 64
-        notes.Add(new NoteData {lane = 1, hitBeat = 64});
-        // lane 1 , beat 65
-        notes.Add(new NoteData {lane = 1, hitBeat = 65});
-        // lane 2 , beat 66
-        notes.Add(new NoteData {lane = 2, hitBeat = 66});
-        // lane 2 , beat 67
-        notes.Add(new NoteData {lane = 2, hitBeat = 67});
+
+        // add a note 
+        for (int i = 11; i <= 256; i += 4)
+        {
+            notes.Add(new NoteData {lane = 1, hitBeat = i});
+        }
+
+        // add a note 
+        for (int i = 10; i <= 256; i += 4)
+        {
+            notes.Add(new NoteData {lane = 2, hitBeat = i});
+        }
+
+        // add a note 
+        for (int i = 9; i <= 256; i += 4)
+        {
+            notes.Add(new NoteData {lane = 3, hitBeat = i});
+        }
+
+        // add a note 
+        for (int i = 8; i <= 256; i += 4)
+        {
+            notes.Add(new NoteData {lane = 4, hitBeat = i});
+        }
 
         double secondsPerBeat = 60.0 / conductor.bpm;               // calcs secs per beat
         
@@ -66,18 +74,20 @@ public class NoteSpawner : MonoBehaviour
             // update note's pos in game
             noteData.noteObject.transform.position = new Vector3(x, y, 0f);
 
-            if (errorMs > 165.0)
+            if (errorMs > 165.0 && !noteData.isMissed)
             {
                 // print the missed note's lane #
                 Debug.Log("Miss! Lane: " + noteData.lane);
 
-                // destroy the note's GameObject
+                noteData.isMissed = true;
+            }
+
+            if (y <= destroyY)
+            {
+                // destroy note's gameobject
                 Destroy(noteData.noteObject);
-
-                // remove the note's data from the list
+                // remove note's date from the list
                 notes.RemoveAt(i);
-
-                // skip rest of this iteration
                 continue;
             }
         }
@@ -126,8 +136,8 @@ public class NoteSpawner : MonoBehaviour
             // get the current note
             NoteData noteData = notes[i];
 
-            // skip notes that r not in the pressed lane
-            if (noteData.lane != lane)
+            // skip notes that r not in the pressed lane or missed
+            if (noteData.lane != lane || noteData.isMissed)
             {
                 continue;
             }
