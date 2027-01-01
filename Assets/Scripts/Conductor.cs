@@ -29,7 +29,7 @@ public class Conductor : MonoBehaviour
 
         if (currentBeat != lastLoggedBeat)                          // checks whether the current beat is diff from the last logged beat
         {
-            //Debug.Log(currentBeat);                                 // prints current beat number in the console
+            Debug.Log(currentBeat);                                 // prints current beat number in the console
             lastLoggedBeat = currentBeat;                           // updates remembered beat so it wont be logged again every frame
         }
     }

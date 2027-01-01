@@ -12,6 +12,7 @@ public class NoteSpawner : MonoBehaviour
     public float hitLineY = -4f;
     public float destroyY = -5.5f;
     private List<NoteData> notes = new List<NoteData>();         // storing NoteData class in the list
+    private NoteJudge judge = new NoteJudge();    // one judge to keep track of the entire song's scoring
 
     void Start()
     {
@@ -74,12 +75,15 @@ public class NoteSpawner : MonoBehaviour
             // update note's pos in game
             noteData.noteObject.transform.position = new Vector3(x, y, 0f);
 
+            // check if the note is more than 165ms late and hasnt already been marked as missed
             if (errorMs > 165.0 && !noteData.isMissed)
             {
-                // print the missed note's lane #
-                Debug.Log("Miss! Lane: " + noteData.lane);
-
+                // mark this note as missed so it cant be judged again
                 noteData.isMissed = true;
+                // send the miss to NoteJudge and get the grade
+                string grade = judge.JudgeMiss();
+                // print the grade abd current total score
+                Debug.Log(grade + " | Score: " + judge.TotalScore);
             }
 
             if (y <= destroyY)
@@ -119,8 +123,6 @@ public class NoteSpawner : MonoBehaviour
             // means "judge a press in lane 4"
             HandlePress(4);
         }
-
-
     }
 
     float GetLaneX(int lane)
@@ -148,11 +150,11 @@ public class NoteSpawner : MonoBehaviour
             // check if the note is within the 165ms hit window
             if (System.Math.Abs(errorMs) <= 165.0)
             {
-                // determine whether the press was late or early
-                string hitTiming = errorMs > 0 ? "late" : "early";
+                // send the timing error to NoteJudge and get grade
+                string grade = judge.JudgeHit(errorMs);
 
-                // log the timing error
-                Debug.Log("Lane " + noteData.lane + ": " + System.Math.Round(System.Math.Abs(errorMs)) + " ms " + hitTiming);
+                // print the lane, grade, and current total score
+                Debug.Log("Lane " + noteData.lane + ": " + grade + " | Score: " + judge.TotalScore);
 
                 // destroy the note's GameObject
                 Destroy(noteData.noteObject);
