@@ -77,8 +77,8 @@ public class NoteSpawner : MonoBehaviour
             // update note's pos in game
             noteData.noteObject.transform.position = new Vector3(x, y, 0f);
 
-            // check if the note is more than 165ms late and hasnt already been marked as missed
-            if (errorMs > 165.0 && !noteData.isMissed)
+            // check if the note is past the hit window and hasnt already been marked as missed
+            if (errorMs > NoteJudge.HitWindowMs && !noteData.isMissed)
             {
                 // mark this note as missed so it cant be judged again
                 noteData.isMissed = true;
@@ -151,8 +151,8 @@ public class NoteSpawner : MonoBehaviour
             // calc timing error in millisecs
             double errorMs = (conductor.SongTime - noteData.hitTime) * 1000.0;
 
-            // check if the note is within the 165ms hit window
-            if (System.Math.Abs(errorMs) <= 165.0)
+            // check if the note is within the hit window
+            if (System.Math.Abs(errorMs) <= NoteJudge.HitWindowMs)
             {
                 // send the timing error to NoteJudge and get grade
                 string grade = judge.JudgeHit(errorMs);

@@ -1,9 +1,10 @@
 public class NoteJudge
 {
+    public const double HitWindowMs = 165.0;
     public bool FullCombo {get ; private set;} = true;
     public int TotalScore {get ; private set;}
     public int NotesJudged {get ; private set;}
-
+    
     public string JudgeHit(double errorMs)
     {
         // ignore whether the hit was early or late
@@ -34,7 +35,7 @@ public class NoteJudge
         }
 
         // check if the hit was within 165ms
-        else if (errorMs <= 165)
+        else if (errorMs <= HitWindowMs)
         {
             Grade = "Poor!";
             TotalScore -= 50;      // subtract 50 points
