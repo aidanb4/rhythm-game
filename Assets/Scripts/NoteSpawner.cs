@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class NoteSpawner : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class NoteSpawner : MonoBehaviour
     public float scrollSpeed = 3f;
     public float hitLineY = -4f;
     public float destroyY = -5.5f;
+    public TMP_Text scoreText;
     private List<NoteData> notes = new List<NoteData>();         // storing NoteData class in the list
     private NoteJudge judge = new NoteJudge();    // one judge to keep track of the entire song's scoring
 
@@ -82,6 +84,8 @@ public class NoteSpawner : MonoBehaviour
                 noteData.isMissed = true;
                 // send the miss to NoteJudge and get the grade
                 string grade = judge.JudgeMiss();
+                // update the score display in game
+                scoreText.text = "Score: " + judge.TotalScore;
                 // print the grade abd current total score
                 Debug.Log(grade + " | Score: " + judge.TotalScore);
             }
@@ -152,6 +156,9 @@ public class NoteSpawner : MonoBehaviour
             {
                 // send the timing error to NoteJudge and get grade
                 string grade = judge.JudgeHit(errorMs);
+
+                // update the score display in game
+                scoreText.text = "Score: " + judge.TotalScore;
 
                 // print the lane, grade, and current total score
                 Debug.Log("Lane " + noteData.lane + ": " + grade + " | Score: " + judge.TotalScore);
